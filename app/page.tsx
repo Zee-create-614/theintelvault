@@ -1,4 +1,15 @@
+"use client";
+import { useEffect } from "react";
+
 export default function Home() {
+  useEffect(() => {
+    // Load Twitter widget script
+    const script = document.createElement("script");
+    script.src = "https://platform.twitter.com/widgets.js";
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#050505]">
       {/* Nav */}
@@ -20,6 +31,9 @@ export default function Home() {
               <span className="live-dot w-2 h-2 rounded-full bg-red-600 inline-block"></span>
               <span className="text-xs font-semibold text-red-500 uppercase tracking-wider">Live</span>
             </div>
+            <a href="#alerts" className="hidden sm:inline-block border border-red-600 text-red-500 hover:bg-red-600 hover:text-white text-sm font-bold px-4 py-2 rounded transition-colors">
+              Get Alerts
+            </a>
             <a
               href="https://x.com/TheIntelVault"
               target="_blank"
@@ -33,7 +47,7 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section className="pt-28 pb-20 px-4">
+      <section className="pt-28 pb-16 px-4">
         <div className="max-w-4xl mx-auto text-center animate-slide-up">
           <div className="inline-flex items-center gap-2 bg-red-600/10 border border-red-600/30 rounded-full px-4 py-1.5 mb-8">
             <span className="live-dot w-2 h-2 rounded-full bg-red-600 inline-block"></span>
@@ -56,6 +70,53 @@ export default function Home() {
             >
               Follow @TheIntelVault →
             </a>
+            <a
+              href="#alerts"
+              className="border border-neutral-700 hover:border-red-600 text-white font-bold text-lg px-8 py-4 rounded-lg transition-colors"
+            >
+              Get Breaking Alerts
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Feed */}
+      <section className="py-16 px-4 border-t border-[#1a1a1a]">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-center gap-3 mb-8">
+            <span className="live-dot w-3 h-3 rounded-full bg-red-600 inline-block"></span>
+            <h3 className="text-2xl font-bold text-white">Live Feed</h3>
+            <span className="text-sm text-neutral-500">— Latest updates from @TheIntelVault</span>
+          </div>
+          <div className="rounded-xl overflow-hidden border border-[#1a1a1a] bg-[#0a0a0a]">
+            <a
+              className="twitter-timeline"
+              data-theme="dark"
+              data-chrome="noheader nofooter noborders transparent"
+              data-height="800"
+              data-link-color="#dc2626"
+              href="https://twitter.com/TheIntelVault"
+            >
+              Loading live feed...
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Email Signup */}
+      <section id="alerts" className="py-20 px-4 border-t border-[#1a1a1a]">
+        <div className="max-w-2xl mx-auto">
+          <div className="bg-gradient-to-br from-[#111111] to-[#0a0a0a] border border-[#1a1a1a] rounded-2xl p-8 md:p-12 text-center">
+            <div className="inline-flex items-center gap-2 bg-red-600/10 border border-red-600/30 rounded-full px-3 py-1 mb-6">
+              <span className="text-xs font-semibold text-red-500">🔔 BREAKING NEWS ALERTS</span>
+            </div>
+            <h3 className="text-3xl font-bold text-white mb-3">
+              Never Miss a Story
+            </h3>
+            <p className="text-neutral-400 mb-8">
+              Get breaking news delivered straight to your inbox. No spam. No fluff. Just intel — the second it drops.
+            </p>
+            <EmailSignup />
           </div>
         </div>
       </section>
@@ -109,26 +170,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Latest Feed CTA */}
+      {/* Tip Line */}
       <section className="py-20 px-4 border-t border-[#1a1a1a]">
-        <div className="max-w-3xl mx-auto text-center">
-          <h3 className="text-3xl font-bold text-white mb-4">
-            Get Intel First
+        <div className="max-w-2xl mx-auto text-center">
+          <h3 className="text-2xl font-bold text-white mb-3">
+            📡 Got a Tip?
           </h3>
-          <p className="text-neutral-400 mb-8 text-lg">
-            Follow us on 𝕏 for real-time breaking news alerts. We are the source.
+          <p className="text-neutral-400 mb-6">
+            If you have breaking news, leaked documents, or verified intel — we want to hear from you.
           </p>
           <a
-            href="https://x.com/TheIntelVault"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-black font-bold text-lg px-8 py-4 rounded-lg hover:bg-neutral-200 transition-colors"
+            href="mailto:tips@theintelvault.com"
+            className="inline-block border border-neutral-700 hover:border-red-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
           >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-            Follow @TheIntelVault
+            tips@theintelvault.com
           </a>
+          <p className="text-xs text-neutral-600 mt-3">All tips are reviewed. Sources protected.</p>
         </div>
       </section>
 
@@ -140,7 +197,7 @@ export default function Home() {
             <span className="text-sm font-bold text-neutral-500">THE INTEL VAULT</span>
           </div>
           <p className="text-xs text-neutral-600">
-            © {new Date().getFullYear()} The Intel Vault. All rights reserved.
+            © 2026 The Intel Vault. All rights reserved.
           </p>
           <a
             href="https://x.com/TheIntelVault"
@@ -153,5 +210,58 @@ export default function Home() {
         </div>
       </footer>
     </div>
+  );
+}
+
+function EmailSignup() {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+    const btn = form.querySelector("button") as HTMLButtonElement;
+    const msg = document.getElementById("signup-msg");
+    
+    btn.disabled = true;
+    btn.textContent = "Subscribing...";
+    
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (msg) {
+        msg.textContent = data.ok ? "✅ You're in. Watch your inbox." : data.error || "Something went wrong.";
+        msg.className = data.ok ? "text-sm mt-3 text-green-500" : "text-sm mt-3 text-red-500";
+      }
+      if (data.ok) form.reset();
+    } catch {
+      if (msg) {
+        msg.textContent = "Something went wrong. Try again.";
+        msg.className = "text-sm mt-3 text-red-500";
+      }
+    }
+    btn.disabled = false;
+    btn.textContent = "Subscribe";
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder="your@email.com"
+        className="flex-1 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg px-4 py-3 text-white placeholder-neutral-600 focus:outline-none focus:border-red-600 transition-colors"
+      />
+      <button
+        type="submit"
+        className="bg-red-600 hover:bg-red-700 text-white font-bold px-6 py-3 rounded-lg transition-colors whitespace-nowrap"
+      >
+        Subscribe
+      </button>
+      <p id="signup-msg" className="text-sm mt-1 hidden sm:block absolute"></p>
+    </form>
   );
 }
