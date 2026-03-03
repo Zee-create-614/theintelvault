@@ -236,10 +236,10 @@ export default function Home() {
             If you have breaking news, leaked documents, or verified intel — we want to hear from you.
           </p>
           <a
-            href="mailto:tips@theintelvault.com"
+            href="mailto:contact@theintelvault.com"
             className="inline-block border border-neutral-700 hover:border-red-600 text-white font-semibold px-6 py-3 rounded-lg transition-colors"
           >
-            tips@theintelvault.com
+            contact@theintelvault.com
           </a>
           <p className="text-xs text-neutral-600 mt-3">All tips are reviewed. Sources protected.</p>
         </div>
