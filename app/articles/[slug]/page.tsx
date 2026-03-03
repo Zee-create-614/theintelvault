@@ -5,16 +5,17 @@ import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function ArticlePage({ params }: Props) {
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = await params;
   const [articleContent, setArticleContent] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
-  const article = articles.find(a => a.slug === params.slug);
+  const article = articles.find(a => a.slug === slug);
   
   if (!article) {
     notFound();
@@ -22,7 +23,7 @@ export default function ArticlePage({ params }: Props) {
 
   useEffect(() => {
     // Load article content from markdown file
-    fetch(`/api/articles/${params.slug}`)
+    fetch(`/api/articles/${slug}`)
       .then(res => res.text())
       .then(content => {
         // Parse markdown content (simple implementation)
@@ -47,13 +48,13 @@ export default function ArticlePage({ params }: Props) {
       .catch(() => {
         setLoading(false);
       });
-  }, [params.slug]);
+  }, [slug]);
 
   const relatedArticles = articles
-    .filter(a => a.slug !== params.slug && a.category === article.category)
+    .filter(a => a.slug !== slug && a.category === article.category)
     .slice(0, 3);
 
-  const shareUrl = `https://theintelvault.com/articles/${params.slug}`;
+  const shareUrl = `https://theintelvault.com/articles/${slug}`;
   const shareText = `${article.title} - The Intel Vault`;
 
   return (

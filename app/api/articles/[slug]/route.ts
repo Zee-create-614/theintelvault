@@ -4,10 +4,10 @@ import path from "path";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const slug = params.slug;
+    const { slug } = await params;
     const articlePath = path.join(process.cwd(), "app", "articles", "content", `${slug}.md`);
     
     const content = await fs.readFile(articlePath, "utf8");
