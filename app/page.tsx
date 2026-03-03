@@ -1,5 +1,7 @@
 "use client";
 import { useEffect } from "react";
+import Link from "next/link";
+import { articles } from "./articles/articles-data";
 
 export default function Home() {
   useEffect(() => {
@@ -27,6 +29,9 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-4">
+            <Link href="/articles" className="text-sm text-neutral-300 hover:text-white transition-colors font-medium">
+              Articles
+            </Link>
             <div className="flex items-center gap-2">
               <span className="live-dot w-2 h-2 rounded-full bg-red-600 inline-block"></span>
               <span className="text-xs font-semibold text-red-500 uppercase tracking-wider">Live</span>
@@ -99,6 +104,57 @@ export default function Home() {
             >
               Loading live feed...
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest Articles */}
+      <section className="py-20 px-4 border-t border-[#1a1a1a]">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h3 className="text-3xl font-bold text-white mb-2">Latest Articles</h3>
+              <p className="text-neutral-400">In-depth analysis from our editorial team</p>
+            </div>
+            <Link 
+              href="/articles" 
+              className="text-red-500 hover:text-red-400 font-semibold flex items-center gap-2 group transition-colors"
+            >
+              View All Articles 
+              <span className="group-hover:translate-x-1 transition-transform">→</span>
+            </Link>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {articles.slice(0, 3).map((article) => (
+              <Link key={article.slug} href={`/articles/${article.slug}`}>
+                <div className="bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl p-6 hover:border-red-600/30 transition-colors group cursor-pointer">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className={`px-2 py-1 rounded text-xs font-semibold ${getCategoryColor(article.category)}`}>
+                      {article.category}
+                    </span>
+                    <span className="text-xs text-neutral-500">{formatDate(article.date)}</span>
+                  </div>
+                  
+                  <h4 className="text-lg font-bold text-white mb-3 group-hover:text-red-500 transition-colors line-clamp-2">
+                    {article.title}
+                  </h4>
+                  
+                  <p className="text-neutral-400 text-sm leading-relaxed mb-4 line-clamp-3">
+                    {article.excerpt}
+                  </p>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-medium text-neutral-300">
+                      By {article.author}
+                    </span>
+                    <span className="text-red-500 text-sm font-medium group-hover:translate-x-1 transition-transform">
+                      Read →
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -211,6 +267,30 @@ export default function Home() {
       </footer>
     </div>
   );
+}
+
+function getCategoryColor(category: string) {
+  switch (category) {
+    case 'Breaking':
+      return 'bg-red-600/20 text-red-400';
+    case 'Geopolitical':
+      return 'bg-blue-600/20 text-blue-400';
+    case 'Security':
+      return 'bg-orange-600/20 text-orange-400';
+    case 'Policy':
+      return 'bg-purple-600/20 text-purple-400';
+    default:
+      return 'bg-neutral-600/20 text-neutral-400';
+  }
+}
+
+function formatDate(dateStr: string) {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
 }
 
 function EmailSignup() {
